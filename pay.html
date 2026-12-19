@@ -36,7 +36,7 @@ footer a{color:#7f97bd}
   <div class="d" id="d"></div>
   <div class="p" id="p"></div>
   <div class="acc" id="acc" hidden>Аккаунт Kompass: <b id="ph"></b></div>
-  <label><input type="checkbox" id="ok"><span>Согласен с <a href="/terms.html" target="_blank">условиями</a>, <a href="/refund.html" target="_blank">возвратом</a>, <a href="/privacy.html" target="_blank">конфиденциальностью</a> и ежемесячным списанием <b id="pp"></b>. Перед списанием сообщим дату и сумму.</span></label>
+  <label><input type="checkbox" id="ok"><span>Согласен с <a href="/terms.html" target="_blank">условиями</a>, <a href="/refund.html" target="_blank">возвратом</a>, <a href="/privacy.html" target="_blank">конфиденциальностью</a> и <span id="per">ежемесячным списанием</span> <b id="pp"></b>. Перед списанием сообщим дату и сумму.</span></label>
   <button id="b" disabled>Оплатить картой</button>
   <div class="n">Автопродление можно отключить в любой момент в приложении: Профиль → Подписка</div>
   <div class="err" id="e"></div>
@@ -68,7 +68,17 @@ const pre = fromHash();
   info = j;
   const nm = NAMES[j.plan] || [j.planName, ''];
   $('t').textContent = 'Kompass ' + nm[0]; $('d').textContent = nm[1];
-  $('p').innerHTML = won(j.price) + ' <small>/ мес</small>'; $('pp').textContent = won(j.price);
+  // 19.12: срок 3 / 6 / 12 мес — сумма за весь срок (её же спишет сервер из токена), автопродление на тот же срок.
+  const m = Number(j.months) > 1 ? Number(j.months) : 1;
+  if (m > 1) {
+    const ru = m === 12 ? '1 год' : m + (m < 5 ? ' месяца' : ' месяцев');
+    const save = j.monthly ? j.monthly * m - j.price : 0;
+    $('p').innerHTML = won(j.price) + ' <small>за ' + ru + '</small>'
+      + '<div style="font-size:14px;font-weight:500;opacity:.75;margin-top:4px">≈ ' + won(Math.round(j.price / m)) + ' / мес'
+      + (save > 0 ? ' · экономия ' + won(save) : '') + '</div>';
+    $('per').textContent = 'списанием раз в ' + (m === 12 ? 'год' : m + (m < 5 ? ' месяца' : ' месяцев'));
+  } else $('p').innerHTML = won(j.price) + ' <small>/ мес</small>';
+  $('pp').textContent = won(j.price);
   if (j.phoneMasked) { $('acc').hidden = false; $('ph').textContent = j.phoneMasked; }
   $('test').hidden = j.mode !== 'test';
 }).catch(() => { $('t').textContent = 'Нет связи'; $('d').textContent = 'Проверьте интернет и откройте оплату ещё раз.'; });

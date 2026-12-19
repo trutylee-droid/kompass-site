@@ -104,7 +104,7 @@ footer{border-top:1px solid var(--border);color:var(--gray);font-size:12px;line-
 </footer>
 <script>
 // Toss автоплатёж (빌링). Ключ клиента публичный (test_ck_ — тестовый, MID bill_5kore9z4l).
-// 20.10 (Сергей): тарифы Free / Silver 9 700 / Gold 19 700 / Platinum 48 700. Цена списания берётся НА СЕРВЕРЕ по id тарифа.
+// 20.10 (Сергей): тарифы Free / Silver 9 900 / Gold 19 900 / Platinum 49 900 (с 19.12). Цена списания берётся НА СЕРВЕРЕ по id тарифа.
 // 04.11: ключи и режим (test/live) отдельно для автоплатежа и разовой оплаты — с сервера (tossConfig).
 const CF = 'https://asia-northeast3-kompass-sandbox.cloudfunctions.net/';
 let CFG = null;
@@ -148,7 +148,7 @@ const T = {
    gold:['Gold · full monitoring',['Everything in Silver','Fines: traffic camera fines and unpaid toll roads','Local taxes: car tax, property tax, residence tax']],
    platinum:['Platinum · business + Gold',['Everything in Gold','Business section: counterparty checks, tax invoices, company tax calendar and documents','Unlimited companies, invite your staff']]}},
 };
-const PLANS = [{id:'free',price:0},{id:'silver',price:9700},{id:'gold',price:19700},{id:'platinum',price:48700}];
+const PLANS = [{id:'free',price:0},{id:'silver',price:9900},{id:'gold',price:19900},{id:'platinum',price:49900}];
 const $ = id => document.getElementById(id);
 const won = n => lang === 'ko' ? n.toLocaleString('ko-KR') + '원' : '₩' + n.toLocaleString('en-US');
 let cur = PLANS.find(p => p.id === new URLSearchParams(location.search).get('plan')) || PLANS[1];
